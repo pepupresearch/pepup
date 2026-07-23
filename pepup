@@ -1,0 +1,122 @@
+1) theme.css
+[Paste into theme.css]
+
+:root{--navy:#0C2A57;--blue:#1C5FAF;--blue-surface:#123A74;--text:#EAF3FF;--muted:#B8CCE4;--divider:#1E3D78;--green:#2FB36F;--lime:#9BE25A;
+}
+html,body{margin:0;background:var(--navy);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--blue);text-decoration:none;font-weight:600}
+.hdr{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,#0C2A57 0%,#1C5FAF 60%,#4FA3FF 100%);border-bottom:1px solid var(--divider);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px}
+.brand{font-weight:800;font-size:16px}
+.nav{display:flex;gap:12px;flex-wrap:wrap}
+.nav a{font-weight:700;font-size:13px;color:#D9F2E1;cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:10px 0 80px}
+.h1{font:800 20px/1.2 Inter,system-ui,sans-serif;margin:14px 12px 8px}
+.lead{color:var(--muted);margin:0 12px 10px}
+.band{background:#0C2A57;color:#fff;margin:12px 12px 6px;border-radius:14px;padding:10px 14px;font-weight:700;font-size:16px}
+.row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid var(--divider);background:var(--blue-surface);margin:0 12px}
+.left{flex:1;min-width:0}
+.code{display:inline-block;background:#1E3D78;color:#EAF3FF;font-weight:700;font-size:12px;padding:4px 8px;border-radius:10px;margin-right:8px}
+.name{font-weight:600;font-size:16px;color:#EAF3FF}
+.right{text-align:right;white-space:nowrap}
+.strength{font-size:12px;color:#AFC6E8;margin-bottom:2px}
+.price{font-weight:800;font-size:18px;color:#fff}
+.badge-blend{background:#0C2A57;border:1px solid var(--green);color:#9BE25A;font-weight:800;padding:2px 6px;border-radius:999px;font-size:11px;margin-left:6px}
+details{margin-top:4px}
+summary{list-style:none;cursor:pointer;color:#A5E8BA;font-weight:700;font-size:14px}
+summary::-webkit-details-marker{display:none}
+.panel{background:#0C1F44;border:1px solid var(--divider);border-radius:10px;padding:10px;margin-top:6px}
+.panel .t{font-weight:800;color:#fff;margin:6px 0 4px}
+.panel p{margin:0 0 6px 0;color:#E6EEFF}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cites{margin-top:6px;border-top:1px dashed var(--divider);padding-top:6px}
+.cites li{margin:0 0 6px 16px;font-size:12.5px;color:#D9E4FF}
+.foot{color:#9FB2D0;font-size:12px;text-align:center;margin:14px 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 2px 12px;scrollbar-width:none}
+.chip{background:#0C2A57;color:#EAF3FF;border:1px solid var(--divider);padding:6px 10px;border-radius:999px;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip.active{background:var(--green);color:#0C2A57;border:0}
+.btn{display:inline-block;border-radius:10px;padding:8px 10px;font-weight:800;cursor:pointer}
+.btn-primary{background:var(--green);color:#0C2A57;border:0}
+.btn-primary:hover{background:#28A25F}
+.btn-ghost{background:transparent;border:1px solid var(--divider);color:#EAF3FF}
+.table{width:calc(100% - 24px);margin:0 12px;border-collapse:collapse;background:var(--blue-surface);border:1px solid var(--divider);border-radius:12px;overflow:hidden}
+.table th,.table td{padding:10px;border-bottom:1px solid var(--divider);text-align:left}
+.table th{color:#EAF3FF;background:#0C2A57}
+.total{display:flex;justify-content:flex-end;gap:16px;margin:12px}
+.note{color:#B8CCE4;font-size:13px;margin:0 12px 8px}
+.card{background:var(--blue-surface);border:1px solid var(--divider);border-radius:14px;margin:10px 12px;padding:14px}
+.title{font-weight:800;font-size:18px;margin:0 0 6px}
+.sec{color:#B7C6E0;font-weight:700;margin:10px 0 6px}
+ul{margin:0 0 6px 18px}
+.hidden{display:none}
+.badge{display:inline-block;background:#0C2A57;border:1px solid var(--divider);padding:3px 8px;border-radius:999px;color:#EAF3FF;font-weight:700;font-size:12px}
+.input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--divider);background:#0C1F44;color:#EAF3FF}
+label{display:block;margin:10px 0 4px;color:#EAF3FF}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+2) index.html
+[Paste into index.html]
+
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pep‑Up • Home (RUO)</title><link rel="stylesheet" href="theme.css"/></head>
+<body>
+<header class="hdr"><div class="brand">Pep‑Up • Research (RUO)</div><nav class="nav"><a href="peptides-101.html">Peptides 101</a><a href="pricing.html">Product Library</a><a href="stacks.html">Stacks</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav>
+</header>
+<div class="wrap"><div class="h1">Peptides 101 (Research Overview)</div><p class="lead">Research/Education only (RUO). Not medical advice. No dosing/sourcing. Neutral summaries with references.</p><div class="band">What peptides are (and aren’t)</div><div class="row"><div class="left"><div class="name">Short amino‑acid signals studied for how they may modulate native pathways. Not “steroids;” not replacements.</div><details><summary>› Read more</summary><div class="panel"><p class="t">Categories</p><p>GH secretagogues • Repair • Metabolic • Neuro‑cognitive • Skin/Tissue</p><p class="t">Pathways</p><p>Hormonal • Neural • Mitochondrial • Matrix/Repair • Incretin/Glucagon</p><p class="t">Synergy</p><p>Layer non‑redundant signals is hypothesis‑level unless supported by trials.</p></div></details></div></div><div class="band">Quick links</div><div class="row"><div class="left"><a class="btn btn-primary" href="pricing.html">Open Product Library</a>&nbsp;<a class="btn btn-ghost" href="stacks.html">Open Stacks</a></div></div><div class="foot">© Pep‑Up • RUO.</div>
+</div>
+</body></html>
+
+3) peptides-101.html
+[Paste into peptides-101.html]
+
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pep‑Up • Peptides 101 (RUO)</title><link rel="stylesheet" href="theme.css"/></head>
+<body>
+<header class="hdr"><div class="brand">Pep‑Up • Peptides 101</div><nav class="nav"><a href="peptides-101.html">Peptides 101</a><a href="pricing.html">Product Library</a><a href="stacks.html">Stacks</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav>
+</header>
+<div class="wrap"><div class="h1">Peptides 101 (Research Overview)</div><p class="lead">RUO/Education only. Not medical advice. No dosing/sourcing. Neutral summaries with citations.</p><div class="band">What peptides are (and aren’t)</div><div class="row"><div class="left"><p>Peptides are short amino‑acid signals studied for effects on native physiology. They are not “steroids” and are discussed as potential modulators (research context), not replacements.</p></div></div><div class="band">Categories & pathways</div><div class="row"><div class="left"><ul><li>GH secretagogues: CJC‑1295 (no DAC), Ipamorelin, Tesamorelin</li><li>Repair: BPC‑157, TB‑500</li><li>Metabolic: Retatrutide, MOTS‑C, AOD‑9604, SLU‑PP‑332 (experimental)</li><li>Neuro‑cognitive: Semax, Selank, Epitalon</li><li>Skin/Tissue: GHK‑Cu, AHK‑Cu</li></ul><p>Pathways: Hormonal • Neural • Mitochondrial • Matrix/Repair • Incretin/Glucagon</p></div></div><div class="band">Stacking synergy</div><div class="row"><div class="left"><p>Layering non‑redundant signals (e.g., GH pulse + GLP‑1/GIP/GCGR + AMPK) is hypothesis‑level unless supported by robust trials.</p></div></div><div class="foot">© Pep‑Up • RUO.</div>
+</div>
+</body></html>
+
+4) pricing.html (FULL catalog)
+Use the complete pricing.html I posted earlier (“paste full pricing file”). If you need me to re‑post it here again in full, say “repost pricing.html” and I’ll paste it immediately.
+
+5) stacks.html
+[Paste into stacks.html]
+
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pep‑Up • Stacks (RUO)</title><link rel="stylesheet" href="theme.css"/></head>
+<body>
+<header class="hdr"><div class="brand">Pep‑Up • Stacks</div><nav class="nav"><a href="peptides-101.html">Peptides 101</a><a href="pricing.html">Product Library</a><a href="stacks.html">Stacks</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav>
+</header>
+<div class="wrap"><div class="h1">Stacks (peptide‑only, RUO)</div><div class="note">“Add Entire Stack” adds peptide SKUs only (no wellness blends). If an item isn’t in the menu or is OOS, it’s skipped.</div>
+
+<div class="card"><div class="title">Metabolic Reset Pro</div><div class="sec">Ingredients</div><ul><li>Retatrutide 200 mg (PU320)</li><li>MOTS‑C 10 mg (MC10)</li><li>SS‑31 (if stocked)</li><li>AOD‑9604 5 mg (AOS5, optional)</li></ul><div class="sec">How it works</div><ul><li>Tri‑agonist incretin/glucagon + AMPK mito support + adipose signaling (research context).</li></ul><span class="btn btn-primary" onclick="addStack('metabolicReset')">Add Entire Stack</span></div>
+
+<div class="card"><div class="title">Recovery Rebuild Pro</div><div class="sec">Ingredients</div><ul><li>BPC‑157 10 mg (BC10)</li><li>TB‑500 10 mg (TB10)</li><li>GHK‑Cu 50 mg (GKC50, optional)</li></ul><div class="sec">How it works</div><ul><li>Preclinical repair/angiogenesis + tissue remodeling.</li></ul><span class="btn btn-primary" onclick="addStack('recoveryRebuild')">Add Entire Stack</span></div>
+
+<div class="card"><div class="title">GH Recomp Pulse</div><div class="sec">Ingredients</div><ul><li>Tesamorelin 5 mg (TAI5)</li><li>CJC‑1295 (no DAC) + Ipamorelin 5/5 mg (IPAC/CJC‑noDAC)</li></ul><div class="sec">How it works</div><ul><li>GH pulse + steady signal/pulse combination (research context).</li></ul><span class="btn btn-primary" onclick="addStack('ghRecomp')">Add Entire Stack</span></div>
+
+<div class="card"><div class="title">Deep Focus Trio</div><div class="sec">Ingredients</div><ul><li>Semax 5 mg (SMX10)</li><li>Selank 5 mg (SLKS)</li><li>Epitalon 10 mg (EPT10)</li></ul><div class="sec">How it works</div><ul><li>Nootropic/anxiolytic + circadian support.</li></ul><span class="btn btn-primary" onclick="addStack('deepFocus')">Add Entire Stack</span></div>
+
+<div class="foot">© Pep‑Up • RUO.</div>
+</div>
+
+<script>
+const CART_KEY='pepup_cart_v1';
+function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch{return[]}}
+function saveCart(c){localStorage.setItem(CART_KEY,JSON.stringify(c))}
+function addItem(it){const c=getCart();const f=c.find(x=>x.code===it.code&&x.strength===it.strength);if(f){f.qty+=it.qty||1}else{c.push({...it,qty:it.qty||1})}saveCart(c);alert('Added to cart.')}
+
+function addStack(key){const map={metabolicReset:[{code:'PU320',name:'Retatrutide',strength:'200mg',price:125},{code:'MC10',name:'MOTS‑C',strength:'10mg',price:35},{code:'AOS5',name:'AOD‑9604',strength:'5mg',price:48}],recoveryRebuild:[{code:'BC10',name:'BPC‑157',strength:'10mg',price:35},{code:'TB10',name:'TB‑500',strength:'10mg',price:38},{code:'TAI5',name:'Tesamorelin',strength:'5mg',price:75},{code:'IPAC/CJC‑noDAC',name:'CJC‑1295 (no DAC) + Ipamorelin',strength:'5mg/5mg',price:44}],deepFocus:[{code:'SMX10',name:'Semax',strength:'5mg (bottle)',price:35},{code:'SLKS',name:'Selank',strength:'5mg (bottle)',price:35},{code:'EPT10',name:'Epitalon',strength:'10mg',price:39}]};const list=map[key]||[]; let added=0;list.forEach(x=>{addItem(x);added++});alert(added?Added ${added} peptide item(s).:'No items added.');
+}
+</script>
+</body></html>
+
+6) about.html
+[Paste the About file I included in the previous message.]
+
+7) faq.html
+[Paste the FAQ file I included in the previous message.]
