@@ -24,109 +24,10 @@
 
   <div class="band" style="margin-top:14px"><span>🧱</span><span>Stack Catalog</span></div>
   <p class="lead-note" style="margin:0 14px 12px;font-size:12px;color:var(--gray);line-height:1.6">
-    Curated peptide combinations at a 10% bundle discount. Research/education only (RUO).
+    Curated peptide combinations grouped by research goal. Choose the mg option for each peptide, then add the whole stack to your cart. Prices and strengths come straight from the Product Library. Research use only.
   </p>
 
-  <div id="msg" style="margin:0 14px"></div>
-
-  <div class="stack-card">
-    <div class="stack-title">🛡️ Recovery Rebuild Pro</div>
-    <div class="stack-how">Preclinical repair and tissue remodeling research stack.</div>
-    <div class="stack-info">
-      <span class="lbl">Ingredients</span>
-      <div class="stack-row">
-        <span class="sr-name">BPC-157<span class="sr-code">BC10</span></span>
-        <select onchange="updateStackPrice('recovery')"><option value="10">10mg — $29.99</option></select>
-      </div>
-      <div class="stack-row">
-        <span class="sr-name">TB-500<span class="sr-code">TB10</span></span>
-        <select onchange="updateStackPrice('recovery')"><option value="10">10mg — $34.99</option></select>
-      </div>
-      <div class="stack-row">
-        <span class="sr-name">GHK-Cu (optional)<span class="sr-code">GKC50</span></span>
-        <select onchange="updateStackPrice('recovery')"><option value="0">Skip</option><option value="50">50mg — $39.99</option></select>
-      </div>
-    </div>
-    <div class="stack-total">
-      <div>Stack total: <span class="st-was" id="rec-was">$64.98</span> <span class="st-now" id="rec-now">$58.48</span><span class="st-badge">−10%</span></div>
-    </div>
-    <button class="btn btn-primary stack-add" onclick="addStackToCart('recovery')">Add Entire Stack</button>
-    <div class="stack-added" id="rec-added">✓ Added to cart. <a href="#" onclick="window.pcOpenCart(); return false;">View cart</a></div>
-    <p class="stack-note">Prices are estimates. All requests are reviewed before payment or shipment.</p>
-  </div>
-
-  <div class="stack-card">
-    <div class="stack-title">⚛️ Metabolic Reset Pro</div>
-    <div class="stack-how">Tri-agonist metabolic and mitochondrial support stack.</div>
-    <div class="stack-info">
-      <span class="lbl">Ingredients</span>
-      <div class="stack-row">
-        <span class="sr-name">Retatrutide<span class="sr-code">PU320</span></span>
-        <select onchange="updateStackPrice('metabolic')"><option value="200">200mg — $89.99</option></select>
-      </div>
-      <div class="stack-row">
-        <span class="sr-name">MOTS-C<span class="sr-code">MC10</span></span>
-        <select onchange="updateStackPrice('metabolic')"><option value="10">10mg — $44.99</option></select>
-      </div>
-      <div class="stack-row">
-        <span class="sr-name">AOD-9604 (optional)<span class="sr-code">AOS5</span></span>
-        <select onchange="updateStackPrice('metabolic')"><option value="0">Skip</option><option value="5">5mg — $24.99</option></select>
-      </div>
-    </div>
-    <div class="stack-total">
-      <div>Stack total: <span class="st-was" id="met-was">$134.98</span> <span class="st-now" id="met-now">$121.48</span><span class="st-badge">−10%</span></div>
-    </div>
-    <button class="btn btn-primary stack-add" onclick="addStackToCart('metabolic')">Add Entire Stack</button>
-    <div class="stack-added" id="met-added">✓ Added to cart. <a href="#" onclick="window.pcOpenCart(); return false;">View cart</a></div>
-    <p class="stack-note">Prices are estimates. All requests are reviewed before payment or shipment.</p>
-  </div>
-
-  <div class="stack-card">
-    <div class="stack-title">🧠 Deep Focus Trio</div>
-    <div class="stack-how">Nootropic and cognitive support stack.</div>
-    <div class="stack-info">
-      <span class="lbl">Ingredients</span>
-      <div class="stack-row">
-        <span class="sr-name">Semax<span class="sr-code">SMX10</span></span>
-        <select onchange="updateStackPrice('focus')"><option value="5">5mg — $49.99</option></select>
-      </div>
-      <div class="stack-row">
-        <span class="sr-name">Selank<span class="sr-code">SLKS</span></span>
-        <select onchange="updateStackPrice('focus')"><option value="5">5mg — $49.99</option></select>
-      </div>
-    </div>
-    <div class="stack-total">
-      <div>Stack total: <span class="st-was" id="foc-was">$99.98</span> <span class="st-now" id="foc-now">$89.98</span><span class="st-badge">−10%</span></div>
-    </div>
-    <button class="btn btn-primary stack-add" onclick="addStackToCart('focus')">Add Entire Stack</button>
-    <div class="stack-added" id="foc-added">✓ Added to cart. <a href="#" onclick="window.pcOpenCart(); return false;">View cart</a></div>
-    <p class="stack-note">Prices are estimates. All requests are reviewed before payment or shipment.</p>
-  </div>
-
-  <button id="pcCartBtn" class="pc-fab" onclick="window.pcOpenCart()">
-    <span>🛒 Cart</span>
-    <span id="pc-cart-count">0</span>
-  </button>
-
-  <div id="pcCartModal" class="pc-overlay">
-    <div class="pc-modal pc-modal-lg">
-      <div class="pc-modal-head">
-        <h3>Your Cart</h3>
-        <button type="button" class="pc-x" onclick="window.pcCloseCart()" aria-label="Close">×</button>
-      </div>
-      <p class="pc-sub">Research/education only (RUO). Not medical advice.</p>
-      <div id="pc-cart-items"></div>
-      <div class="pc-cart-total">
-        <span>Subtotal</span>
-        <span id="pc-cart-subtotal">$0.00</span>
-      </div>
-      <p class="pc-fineprint">Prices are estimates. All requests are reviewed before payment or shipment.</p>
-      <div class="pc-actions">
-        <button type="button" class="pc-btn pc-ghost" onclick="window.pcClearCart()">Clear cart</button>
-        <button type="button" class="pc-btn pc-primary" id="pc-checkout-btn" onclick="window.location.href='pricing.html#cart'">View more products</button>
-      </div>
-    </div>
-  </div>
+  <div id="stacks-root"></div>
 
   <div class="footer">
     <p class="bold">NOT FOR HUMAN CONSUMPTION.</p>
@@ -136,41 +37,6 @@
 
 </div>
 
-<script src="cart.js"></script>
-<script>
-var stacks = {
-  recovery: { items: [{ code: 'BC10', name: 'BPC-157', strength: '10mg', price: 29.99 }, { code: 'TB10', name: 'TB-500', strength: '10mg', price: 34.99 }], optional: { code: 'GKC50', name: 'GHK-Cu', strength: '50mg', price: 39.99 } },
-  metabolic: { items: [{ code: 'PU320', name: 'Retatrutide', strength: '200mg', price: 89.99 }, { code: 'MC10', name: 'MOTS-C', strength: '10mg', price: 44.99 }], optional: { code: 'AOS5', name: 'AOD-9604', strength: '5mg', price: 24.99 } },
-  focus: { items: [{ code: 'SMX10', name: 'Semax', strength: '5mg', price: 49.99 }, { code: 'SLKS', name: 'Selank', strength: '5mg', price: 49.99 }], optional: null }
-};
-
-function updateStackPrice(stackKey) {
-  var stack = stacks[stackKey];
-  var total = stack.items.reduce(function(s, i) { return s + i.price; }, 0);
-  var totalWithDiscount = Math.round(total * 90) / 100;
-  var wasEl = document.getElementById(stackKey.substring(0, 3) + '-was');
-  var nowEl = document.getElementById(stackKey.substring(0, 3) + '-now');
-  if (wasEl) wasEl.textContent = '$' + total.toFixed(2);
-  if (nowEl) nowEl.textContent = '$' + totalWithDiscount.toFixed(2);
-}
-
-function addStackToCart(stackKey) {
-  var stack = stacks[stackKey];
-  if (!stack) return;
-  stack.items.forEach(function(item) {
-    window.addToCart(item);
-  });
-  var addedEl = document.getElementById(stackKey.substring(0, 3) + '-added');
-  if (addedEl) addedEl.style.display = 'block';
-  setTimeout(function() {
-    if (addedEl) addedEl.style.display = 'none';
-  }, 4000);
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', function() { Object.keys(stacks).forEach(updateStackPrice); });
-} else {
-  Object.keys(stacks).forEach(updateStackPrice);
-}
-</script>
+<a class="fab-cart" href="pricing.html#cart" aria-label="View cart">🛒 <span class="fab-count" id="fab-cart-count">0</span></a>
+<script src="stacks.js"></script>
 </body></html>

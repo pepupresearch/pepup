@@ -50,7 +50,7 @@
     var c = getCart();
     if (!wrap) return;
     if (!c.length) {
-      wrap.innerHTML = '<p class="pc-empty">Your cart is empty. Tap "+ Add" on any product to start a request.</p>';
+      wrap.innerHTML = '<p class="pc-empty">Your cart is empty. Tap “+ Add” on any product to start a request.</p>';
     } else {
       wrap.innerHTML = c.map(function (i) {
         var k = keyOf(i);
