@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pep-Up • Staff Inventory (RUO)</title><link rel="stylesheet" href="theme.css"/></head>
+<body>
+<header class="hdr"><div class="brand">Pep-Up • Staff</div><nav class="nav"><a href="index.html">Home</a><a href="pricing.html">Product Library</a><a href="cart.html" data-cart-count>Cart</a></nav>
+</header>
+<div class="wrap">
+<div class="h1">Inventory & Orders</div>
+<p class="lead">Staff only. Update stock counts and review submitted orders.</p>
+
+<div id="gate" class="card">
+  <label for="token">Admin token</label>
+  <input class="input" id="token" type="password" placeholder="Enter ADMIN_TOKEN"/>
+  <div style="margin-top:12px"><button class="btn btn-primary" id="unlock" type="button">Unlock</button></div>
+  <p class="note">The token is the value of the <code>ADMIN_TOKEN</code> environment variable set in the Netlify UI.</p>
+</div>
+
+<div id="app" class="hidden">
+  <div class="chips">
+    <span class="chip active" id="tab-inv">Inventory</span>
+    <span class="chip" id="tab-ord">Orders</span>
+  </div>
+  <div id="msg"></div>
+  <div id="inventory"></div>
+  <div id="orders" class="hidden"></div>
+</div>
+
+<div class="foot">© Pep-Up • RUO.</div>
+</div>
+
+<script src="cart.js"></script>
+<script>
+function token(){ return sessionStorage.getItem('pepup_admin_token') || ''; }
+function authHeaders(extra){ return Object.assign({ 'x-admin-token': token() }, extra || {}); }
+function money(cents){ return '$'+(cents/100).toFixed(2); }
+
+async function loadInventory(){
+  const host = document.getElementById('inventory');
+  host.innerHTML = '<p class="note">Loading…</p>';
+  const res = await fetch('/api/admin/inventory', { headers: authHeaders() });
+  if(res.status === 401){ lock('Invalid token.'); return; }
+  if(!res.ok){ host.innerHTML = '<div class="msg msg-err">Could not load inventory ('+res.status+').</div>'; return; }
+  const rows = await res.json();
+  let html = '<table class="table"><thead><tr><th>Code</th><th>Product</th><th>Price</th><th>Stock</th><th>Set / Adjust</th><th>Active</th></tr></thead><tbody>';
+  rows.forEach(p => {
+    html += '<tr>'
+      + '<td><span class="code">'+p.code+'</span></td>'
+      + '<td>'+p.name+'<div class="strength">'+(p.strength||'')+'</div></td>'
+      + '<td>'+money(p.priceCents)+'</td>'
+      + '<td><strong id="stock_'+p.code+'">'+p.inventory+'</strong></td>'
+      + '<td><div class="qty">'
+      +   '<input type="number" id="set_'+p.code+'" placeholder="set"/>'
+      +   '<button class="btn btn-ghost" data-set="'+p.code+'">Set</button>'
+      +   '<button class="btn btn-ghost" data-adj="'+p.code+'" data-delta="1">+1</button>'
+      +   '<button class="btn btn-ghost" data-adj="'+p.code+'" data-delta="-1">−1</button>'
+      + '</div></td>'
+      + '<td><button class="btn btn-ghost" data-active="'+p.code+'" data-val="'+(p.active?'false':'true')+'">'+(p.active?'Disable':'Enable')+'</button></td>'
+      + '</tr>';
+  });
+  html += '</tbody></table>';
+  host.innerHTML = html;
+
+  host.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => {
+    const code = b.getAttribute('data-set');
+    const val = parseInt(document.getElementById('set_'+code).value, 10);
+    if(!Number.isFinite(val)){ return; }
+    update({ code, inventory: val });
+  }));
+  host.querySelectorAll('[data-adj]').forEach(b => b.addEventListener('click', () => {
+    update({ code: b.getAttribute('data-adj'), adjust: parseInt(b.getAttribute('data-delta'), 10) });
+  }));
+  host.querySelectorAll('[data-active]').forEach(b => b.addEventListener('click', () => {
+    update({ code: b.getAttribute('data-active'), active: b.getAttribute('data-val') === 'true' });
+  }));
+}
+
+async function update(body){
+  const msg = document.getElementById('msg');
+  const res = await fetch('/api/admin/inventory', { method:'POST', headers: authHeaders({ 'Content-Type':'application/json' }), body: JSON.stringify(body) });
+  const data = await res.json();
+  if(!res.ok || !data.ok){ msg.innerHTML = '<div class="msg msg-err">'+(data.error || 'Update failed.')+'</div>'; return; }
+  msg.innerHTML = '<div class="msg msg-ok">Updated '+data.product.code+' — stock now '+data.product.inventory+(data.product.active?''>' (disabled')+'.'; 
+  loadInventory();
+}
+
+async function loadOrders(){
+  const host = document.getElementById('orders');
+  host.innerHTML = '<p class="note">Loading…</p>';
+  const res = await fetch('/api/admin/orders', { headers: authHeaders() });
+  if(res.status === 401){ lock('Invalid token.'); return; }
+  if(!res.ok){ host.innerHTML = '<div class="msg msg-err">Could not load orders ('+res.status+').</div>'; return; }
+  const orders = await res.json();
+  if(!orders.length){ host.innerHTML = '<p class="note">No orders yet.</p>'; return; }
+  let html = '';
+  orders.forEach(o => {
+    const items = (o.items||[]).map(i => i.qty+' × '+i.name+' ('+i.code+')').join(', ');
+    html += '<div class="card"><div class="title">Order #'+o.id+' — '+money(o.totalCents)+'</div>'
+      + '<div class="sec">'+o.customerName+' &lt;'+o.email+'&gt;'+(o.phone?(' · '+o.phone):'')+'</div>'
+      + (o.address?('<p>'+o.address+'</p>'):'')  
+      + '<p>'+items+'</p>'
+      + (o.notes?('<p class="note">Notes: '+o.notes+'</p>'):'')  
+      + '<span class="badge">'+o.status+'</span></div>';
+  });
+  host.innerHTML = html;
+}
+
+function lock(reason){
+  sessionStorage.removeItem('pepup_admin_token');
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('gate').classList.remove('hidden');
+  if(reason){ document.getElementById('gate').insertAdjacentHTML('beforeend', '<div class="msg msg-err">'+reason+'</div>'); }
+}
+
+function unlock(){
+  const t = document.getElementById('token').value.trim();
+  if(!t) return;
+  sessionStorage.setItem('pepup_admin_token', t);
+  document.getElementById('gate').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  loadInventory();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('unlock').addEventListener('click', unlock);
+  document.getElementById('token').addEventListener('keydown', (e) => { if(e.key==='Enter') unlock(); });
+  document.getElementById('tab-inv').addEventListener('click', () => {
+    document.getElementById('tab-inv').classList.add('active'); document.getElementById('tab-ord').classList.remove('active');
+    document.getElementById('inventory').classList.remove('hidden'); document.getElementById('orders').classList.add('hidden');
+  });
+  document.getElementById('tab-ord').addEventListener('click', () => {
+    document.getElementById('tab-ord').classList.add('active'); document.getElementById('tab-inv').classList.remove('active');
+    document.getElementById('orders').classList.remove('hidden'); document.getElementById('inventory').classList.add('hidden');
+    loadOrders();
+  });
+  if(token()){ document.getElementById('gate').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); loadInventory(); }
+});
+</script>
+</body></html>

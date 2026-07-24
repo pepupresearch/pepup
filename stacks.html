@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pep-Up • Stacks (RUO)</title><link rel="stylesheet" href="theme.css"/></head>
+<body>
+<header class="hdr"><div class="brand">Pep-Up • Stacks</div><nav class="nav"><a href="peptides-101.html">Peptides 101</a><a href="pricing.html">Product Library</a><a href="stacks.html">Stacks</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="cart.html" data-cart-count>Cart</a></nav>
+</header>
+<div class="wrap"><div class="h1">Stacks (peptide-only, RUO)</div><div class="note">"Add Entire Stack" adds peptide SKUs only (no wellness blends). If an item isn't in the catalog or is out of stock, it's skipped.</div>
+<div id="msg"></div>
+
+<div class="card"><div class="title">Metabolic Reset Pro</div><div class="sec">Ingredients</div><ul><li>Retatrutide 200 mg (PU320)</li><li>MOTS-C 10 mg (MC10)</li><li>AOD-9604 5 mg (AOS5, optional)</li></ul><div class="sec">How it works</div><ul><li>Tri-agonist incretin/glucagon + AMPK mito support + adipose signaling (research context).</li></ul><span class="btn btn-primary" data-stack="metabolicReset">Add Entire Stack</span></div>
+
+<div class="card"><div class="title">Recovery Rebuild Pro</div><div class="sec">Ingredients</div><ul><li>BPC-157 10 mg (BC10)</li><li>TB-500 10 mg (TB10)</li><li>GHK-Cu 50 mg (GKC50, optional)</li></ul><div class="sec">How it works</div><ul><li>Preclinical repair/angiogenesis + tissue remodeling.</li></ul><span class="btn btn-primary" data-stack="recoveryRebuild">Add Entire Stack</span></div>
+
+<div class="card"><div class="title">GH Recomp Pulse</div><div class="sec">Ingredients</div><ul><li>Tesamorelin 5 mg (TAI5)</li><li>CJC-1295 (no DAC) + Ipamorelin 5/5 mg (IPAC/CJC-noDAC)</li></ul><div class="sec">How it works</div><ul><li>GH pulse + steady signal/pulse combination (research context).</li></ul><span class="btn btn-primary" data-stack="ghRecomp">Add Entire Stack</span></div>
+
+<div class="card"><div class="title">Deep Focus Trio</div><div class="sec">Ingredients</div><ul><li>Semax 5 mg (SMX10)</li><li>Selank 5 mg (SLKS)</li><li>Epitalon 10 mg (EPT10)</li></ul><div class="sec">How it works</div><ul><li>Nootropic/anxiolytic + circadian support.</li></ul><span class="btn btn-primary" data-stack="deepFocus">Add Entire Stack</span></div>
+
+<div class="foot">© Pep-Up • RUO.</div>
+</div>
+
+<script src="cart.js"></script>
+<script>
+// Product codes per stack. Prices/availability come from the live catalog.
+const STACKS = {
+  metabolicReset: ['PU320','MC10','AOS5'],
+  recoveryRebuild: ['BC10','TB10','GKC50'],
+  ghRecomp: ['TAI5','IPAC/CJC-noDAC'],
+  deepFocus: ['SMX10','SLKS','EPT10'],
+};
+
+let CATALOG = {};
+async function loadCatalog(){
+  try{
+    const res = await fetch('/api/products');
+    const list = await res.json();
+    list.forEach(p => { CATALOG[p.code] = p; });
+  }catch(e){ /* buttons will report no items */ }
+}
+
+function addStack(key){
+  const codes = STACKS[key] || [];
+  let added = 0, skipped = [];
+  codes.forEach(code => {
+    const p = CATALOG[code];
+    if(p && p.inStock){ addToCart({code:p.code,name:p.name,strength:p.strength,priceCents:p.priceCents}, 1); added++; }
+    else { skipped.push(code); }
+  });
+  const m = document.getElementById('msg');
+  if(added){
+    let txt = 'Added '+added+' peptide item(s) to your cart.';
+    if(skipped.length) txt += ' Skipped (unavailable): '+skipped.join(', ')+'.'
+    m.innerHTML = '<div class="msg msg-ok">'+txt+' <a href="cart.html">View cart</a></div>';
+  }else{
+    m.innerHTML = '<div class="msg msg-err">No items added — these products are currently unavailable.</div>';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadCatalog();
+  document.querySelectorAll('[data-stack]').forEach(el => {
+    el.addEventListener('click', () => addStack(el.getAttribute('data-stack')));
+  });
+});
+</script>
+</body></html>

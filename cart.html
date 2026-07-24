@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pep-Up • Cart & Checkout (RUO)</title><link rel="stylesheet" href="theme.css"/></head>
+<body>
+<header class="hdr"><div class="brand">Pep-Up • Cart</div><nav class="nav"><a href="peptides-101.html">Peptides 101</a><a href="pricing.html">Product Library</a><a href="stacks.html">Stacks</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="cart.html" data-cart-count>Cart</a></nav>
+</header>
+<div class="wrap">
+<div class="h1">Your Cart</div>
+<p class="lead">Research Use Only (RUO). Submitting an order records it and emails our fulfillment team so it can be prepared.</p>
+
+<div id="msg"></div>
+<div id="cart"></div>
+
+<!--
+  Netlify order form. It is a real (static) form so Netlify's build bot registers
+  it and delivers an email notification for every submission to the fulfillment
+  inbox. Hidden fields carry the order summary; visible fields collect the
+  customer's contact and shipping details. Submitted via AJAX after the
+  inventory-reserving /api/checkout call succeeds.
+-->
+<form id="order-form" name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="order"/>
+  <input type="hidden" name="subject" value="New Pep-Up order"/>
+  <input type="hidden" name="order"/>
+  <p class="hidden"><label>Leave blank: <input name="bot-field"/></label></p>
+  <input name="name"/>
+  <input name="email" type="email"/>
+  <input name="phone"/>
+  <input name="address"/>
+  <input name="notes"/>
+</form>
+
+<div id="checkout" class="hidden">
+  <div class="band">Shipping & contact details</div>
+  <div class="card">
+    <div class="form-row">
+      <div><label for="c_name">Full name *</label><input class="input" id="c_name" required/></div>
+      <div><label for="c_email">Email *</label><input class="input" id="c_email" type="email" required/></div>
+    </div>
+    <div class="form-row">
+      <div><label for="c_phone">Phone</label><input class="input" id="c_phone"/></div>
+      <div><label for="c_subject">Order reference</label><input class="input" id="c_subject" placeholder="Optional"/></div>
+    </div>
+    <label for="c_address">Shipping address</label>
+    <textarea class="input" id="c_address" rows="3"></textarea>
+    <label for="c_notes">Order notes</label>
+    <textarea class="input" id="c_notes" rows="2"></textarea>
+    <div style="margin-top:14px"><button class="btn btn-primary" id="submit-order" type="button">Submit order</button></div>
+  </div>
+</div>
+
+<div class="foot">© Pep-Up • RUO.</div>
+</div>
+
+<script src="cart.js"></script>
+<script>
+function renderCart(){
+  const host = document.getElementById('cart');
+  const checkout = document.getElementById('checkout');
+  const cart = getCart();
+  if(!cart.length){
+    host.innerHTML = '<div class="card"><p>Your cart is empty. <a href="pricing.html">Browse the Product Library</a>.</p></div>';
+    checkout.classList.add('hidden');
+    return;
+  }
+  let rows = '';
+  cart.forEach(i => {
+    rows += '<tr>'
+      + '<td><span class="code">'+i.code+'</span> '+i.name+'<div class="strength">'+(i.strength||'')+'</div></td>'
+      + '<td>'+money(i.priceCents)+'</td>'
+      + '<td><div class="qty"><button data-dec="'+i.code+'">−</button>'
+      +   '<input type="number" min="1" value="'+i.qty+'" data-qty="'+i.code+'"/>'
+      +   '<button data-inc="'+i.code+'">+</button></div></td>'
+      + '<td>'+money(i.priceCents * i.qty)+'</td>'
+      + '<td><span class="link-remove" data-remove="'+i.code+'">Remove</span></td>'
+      + '</tr>';
+  });
+  host.innerHTML = '<table class="table"><thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>'
+    + '<tbody>'+rows+'</tbody></table>'
+    + '<div class="total">Total: '+money(cartTotalCents())+'</div>';
+  checkout.classList.remove('hidden');
+
+  host.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => { const c=b.getAttribute('data-inc'); const it=getCart().find(x=>x.code===c); setQty(c,(it?it.qty:0)+1); renderCart(); }));
+  host.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => { const c=b.getAttribute('data-dec'); const it=getCart().find(x=>x.code===c); setQty(c,(it?it.qty:0)-1); renderCart(); }));
+  host.querySelectorAll('[data-qty]').forEach(inp => inp.addEventListener('change', () => { setQty(inp.getAttribute('data-qty'), parseInt(inp.value,10)); renderCart(); }));
+  host.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => { removeFromCart(b.getAttribute('data-remove')); renderCart(); }));
+}
+
+function orderSummaryText(cart){
+  const lines = cart.map(i => `${i.qty} x ${i.name} (${i.code}${i.strength ? ', '+i.strength : ''}) @ ${money(i.priceCents)} = ${money(i.priceCents*i.qty)}`);
+  lines.push('');
+  lines.push('Order total: ' + money(cartTotalCents()));
+  return lines.join('\n');
+}
+
+async function submitOrder(){
+  const btn = document.getElementById('submit-order');
+  const msg = document.getElementById('msg');
+  const cart = getCart();
+  if(!cart.length) return;
+
+  const customer = {
+    name: document.getElementById('c_name').value.trim(),
+    email: document.getElementById('c_email').value.trim(),
+    phone: document.getElementById('c_phone').value.trim(),
+    address: document.getElementById('c_address').value.trim(),
+    notes: document.getElementById('c_notes').value.trim(),
+  };
+  if(!customer.name || !customer.email){
+    msg.innerHTML = '<div class="msg msg-err">Please provide your name and email.</div>';
+    window.scrollTo(0,0); return;
+  }
+
+  btn.setAttribute('disabled','disabled'); btn.textContent = 'Submitting…';
+  msg.innerHTML = '';
+
+  try{
+    // 1) Reserve inventory and record the order in the database.
+    const res = await fetch('/api/checkout', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ customer, items: cart.map(i => ({ code:i.code, qty:i.qty })) }),
+    });
+    const data = await res.json();
+
+    if(!res.ok || !data.ok){
+      if(data.issues && data.issues.length){
+        const lines = data.issues.map(x => `${x.name} (${x.code}): requested ${x.requested}, only ${x.available} available`);
+        msg.innerHTML = '<div class="msg msg-err">Some items are no longer available:<br>'+lines.join('<br>')+'<br>Please adjust your cart and try again.</div>';
+      }else{
+        msg.innerHTML = '<div class="msg msg-err">'+(data.error || 'Your order could not be processed.')+'</div>';
+      }
+      window.scrollTo(0,0);
+      return;
+    }
+
+    // 2) Email the order to the fulfillment inbox via Netlify Forms.
+    const ref = document.getElementById('c_subject').value.trim();
+    const form = document.getElementById('order-form');
+    form.elements['name'].value = customer.name;
+    form.elements['email'].value = customer.email;
+    form.elements['phone'].value = customer.phone;
+    form.elements['address'].value = customer.address;
+    form.elements['notes'].value = customer.notes;
+    form.elements['order'].value = 'Order #' + data.orderId + '\n\n' + orderSummaryText(cart)
+      + '\n\nCustomer: ' + customer.name + ' <' + customer.email + '>'
+      + (customer.phone ? '\nPhone: ' + customer.phone : '')
+      + (customer.address ? '\nShip to: ' + customer.address : '')
+      + (customer.notes ? '\nNotes: ' + customer.notes : '');
+    form.elements['subject'].value = 'New Pep-Up order #' + data.orderId + (ref ? ' — ' + ref : '');
+
+    try{
+      await fetch('/', {
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body: new URLSearchParams(new FormData(form)).toString(),
+      });
+    }catch(mailErr){
+      // The order is already recorded server-side; email delivery is best-effort.
+      console.warn('Order notification email failed to send:', mailErr);
+    }
+
+    // 3) Confirm and clear the cart.
+    clearCart();
+    renderCart();
+    msg.innerHTML = '<div class="msg msg-ok">Thank you — your order (#'+data.orderId+') has been received. Our team has been notified and will prepare it for fulfillment.</div>';
+    window.scrollTo(0,0);
+  }catch(e){
+    msg.innerHTML = '<div class="msg msg-err">Something went wrong submitting your order. Please try again.</div>';
+    window.scrollTo(0,0);
+  }finally{
+    btn.removeAttribute('disabled'); btn.textContent = 'Submit order';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderCart();
+  document.getElementById('submit-order').addEventListener('click', submitOrder);
+});
+</script>
+</body></html>

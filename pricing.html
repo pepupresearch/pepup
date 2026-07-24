@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pep-Up • Product Library (RUO)</title><link rel="stylesheet" href="theme.css"/></head>
+<body>
+<header class="hdr"><div class="brand">Pep-Up • Product Library</div><nav class="nav"><a href="peptides-101.html">Peptides 101</a><a href="pricing.html">Product Library</a><a href="stacks.html">Stacks</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="cart.html" data-cart-count>Cart</a></nav>
+</header>
+<div class="wrap">
+<div class="h1">Product Library</div>
+<p class="lead">Research Use Only (RUO). Live availability shown per product. Not medical advice; no dosing/sourcing.</p>
+<div id="msg"></div>
+<div id="catalog"><p class="note">Loading products…</p></div>
+<div class="foot">© Pep-Up • RUO.</div>
+</div>
+<script src="cart.js"></script>
+<script>
+function stockBadge(p){
+  if(!p.inStock) return '<span class="badge badge-out">Out of stock</span>';
+  if(p.inventory <= 5) return '<span class="badge badge-low">Only '+p.inventory+' left</span>';
+  return '<span class="badge badge-stock">In stock</span>';
+}
+
+function render(catalog){
+  const host = document.getElementById('catalog');
+  if(!catalog.length){ host.innerHTML = '<p class="note">No products are available right now.</p>'; return; }
+  const groups = {};
+  catalog.forEach(p => { (groups[p.category || 'Other'] ||= []).push(p); });
+  let html = '';
+  Object.keys(groups).forEach(cat => {
+    html += '<div class="band">'+cat+'</div>';
+    groups[cat].forEach(p => {
+      const disabled = p.inStock ? '' : 'disabled';
+      const max = p.inStock ? Math.min(p.inventory, 99) : 0;
+      html += '<div class="row">'
+        + '<div class="left"><div><span class="code">'+p.code+'</span><span class="name">'+p.name+'</span></div>'
+        + '<div class="strength">'+(p.strength||'')+'</div>'+stockBadge(p)+'</div>'
+        + '<div class="right"><div class="price">'+money(p.priceCents)+'</div>'
+        + '<div class="qty" style="margin:6px 0">'
+        +   '<input type="number" min="1" max="'+max+'" value="1" id="q_'+p.code+'" '+disabled+'/>' 
+        + '</div>'
+        + '<button class="btn btn-primary" '+disabled+' data-add=\''+encodeURIComponent(JSON.stringify({code:p.code,name:p.name,strength:p.strength,priceCents:p.priceCents}))+'\'>Add to cart</button>'
+        + '</div></div>';
+    });
+  });
+  host.innerHTML = html;
+
+  host.querySelectorAll('button[data-add]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = JSON.parse(decodeURIComponent(btn.getAttribute('data-add')));
+      const qtyEl = document.getElementById('q_'+item.code);
+      const qty = Math.max(1, parseInt(qtyEl && qtyEl.value, 10) || 1);
+      addToCart(item, qty);
+      const m = document.getElementById('msg');
+      m.innerHTML = '<div class="msg msg-ok">Added '+qty+' × '+item.name+' to your cart. <a href="cart.html">View cart</a></div>';
+    });
+  });
+}
+
+async function load(){
+  try{
+    const res = await fetch('/api/products', { headers:{ 'Accept':'application/json '}});
+    if(!res.ok) throw new Error('bad status');
+    render(await res.json());
+  }catch(e){
+    document.getElementById('catalog').innerHTML = '<div class="msg msg-err">Could not load products. Please refresh the page.</div>';
+  }
+}
+load();
+</script>
+</body></html>
