@@ -1,0 +1,16 @@
+functionsDirectory = "netlify/functions"
+plugins = []
+headers = []
+redirects = []
+
+[build]
+publish = "."
+command = "echo 'Static site - no build needed'"
+
+[functions]
+  [functions."*"]
+  node_bundler = "esbuild"
+
+[database]
+  [database.migrations]
+  path = "netlify/database/migrations"
