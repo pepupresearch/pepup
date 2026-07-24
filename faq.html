@@ -1,14 +1,97 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Pep-Up • FAQ (RUO)</title><link rel="stylesheet" href="theme.css"/></head>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEP-UP RUO — FAQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<script src="gate.js"></script>
+</head>
 <body>
-<header class="hdr"><div class="brand">Pep-Up • FAQ</div><nav class="nav"><a href="peptides-101.html">Peptides 101</a><a href="pricing.html">Product Library</a><a href="stacks.html">Stacks</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="cart.html" data-cart-count>Cart</a></nav>
-</header>
-<div class="wrap"><div class="h1">FAQ</div><p class="lead">Research Use Only (RUO). Not medical advice.</p>
-<div class="card"><div class="title">How do I place an order?</div><p>Add products to your cart, open the Cart page, fill in your contact and shipping details, and submit. You will see an on-screen confirmation once the order is received.</p></div>
-<div class="card"><div class="title">What happens after I submit?</div><p>Your order is recorded and emailed to our fulfillment inbox so it can be prepared. Inventory is decremented automatically at the moment your order is accepted.</p></div>
-<div class="card"><div class="title">Why can't I add an item?</div><p>Items that are out of stock are disabled. Availability shown on the Product Library reflects live inventory.</p></div>
-<div class="foot">© Pep-Up • RUO.</div>
+<div class="page">
+
+  <header class="site-hdr">
+    <div class="hdr-top"><a href="index.html"><img src="logo.png" alt="PEP-UP RUO"></a></div>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Product Library</a>
+      <a href="stacks.html">Stack Catalog</a>
+      <a href="faq.html" class="active">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <div class="band" style="margin-top:14px"><span>❓</span><span>Frequently Asked Questions</span></div>
+  <p class="lead-note" style="margin:0 14px 12px;font-size:12px;color:var(--gray);line-height:1.6">
+    Research/education only (RUO). Not medical advice. Must be 21+.
+  </p>
+
+  <div class="band"><span>🔎</span><span>General</span></div>
+  <div class="faq">
+    <details open>
+      <summary>What does "RUO" mean?</summary>
+      <div class="body"><p>Research Use Only. Everything here is reference material and product for legitimate laboratory research. It is not intended for human or animal consumption and is not medical advice.</p></div>
+    </details>
+    <details>
+      <summary>Do I have to be 21+?</summary>
+      <div class="body"><p>Yes. You must confirm you are 21 or older and have a bona fide research purpose. The acknowledgment appears the first time you visit and is remembered on your device.</p></div>
+    </details>
+    <details>
+      <summary>Do you give dosing or medical advice?</summary>
+      <div class="body"><p>No. We don't provide medical, clinical, or individualized dosing guidance. We do offer general educational references — a glossary, reconstitution basics, and a reconstitution calculator — in <a href="index.html#peptide-101">Peptide 101</a>, for laboratory and educational purposes only.</p></div>
+    </details>
+    <details>
+      <summary>Are peptides the same as steroids?</summary>
+      <div class="body"><p>No. Peptides are short amino-acid signals studied for how they may modulate native physiology. They are discussed as research-context modulators, not as replacements for anabolic steroids.</p></div>
+    </details>
+  </div>
+
+  <div class="band"><span>🧾</span><span>Ordering &amp; payment</span></div>
+  <div class="faq">
+    <details>
+      <summary>How do I place a request?</summary>
+      <div class="body"><p>Add items from the <a href="pricing.html">Product Library</a> (or a whole stack from the <a href="stacks.html">Stack Catalog</a>) to your cart, then open checkout and complete the research-materials request. Your cart is stored in your browser until you submit.</p></div>
+    </details>
+    <details>
+      <summary>What happens after I submit?</summary>
+      <div class="body"><p>Every request is reviewed before any payment or shipment. Once reviewed, confirmed pricing and payment details are sent back to you. Please don't send payment before your request is reviewed.</p></div>
+    </details>
+    <details>
+      <summary>Which payment methods are accepted?</summary>
+      <div class="body"><p>You can indicate a preferred method — Cash App, Zelle, or Venmo — during checkout. The exact payment handle and confirmed total are provided after review.</p></div>
+    </details>
+    <details>
+      <summary>What are stacks, and what's the 10% bundle?</summary>
+      <div class="body"><p>Stacks are curated peptide combinations grouped by research goal. Choosing "add entire stack" adds every selected item to your cart at a 10% bundle discount. You can still pick the milligram option for each peptide first.</p></div>
+    </details>
+    <details>
+      <summary>How is shipping handled?</summary>
+      <div class="body"><p>Choose standard shipping, expedited shipping, or local pickup at checkout. Compounds are sold individually and don't include supplies such as bacteriostatic water or syringes.</p></div>
+    </details>
+    <details>
+      <summary>Is my cart shared or sent anywhere?</summary>
+      <div class="body"><p>No. Your cart lives only in your browser's local storage on this device until you submit a request. Clearing your browser data removes it.</p></div>
+    </details>
+  </div>
+
+  <div class="band"><span>📚</span><span>Research references</span></div>
+  <div class="faq">
+    <details>
+      <summary>Where can I read about each compound?</summary>
+      <div class="body"><p>Open "Details &amp; research" on any product in the Product Library for its mechanism, studied uses, evidence, general side effects, and links to Peptide Dossier, Peptidepedia, PubMed, and ClinicalTrials.gov.</p></div>
+    </details>
+    <details>
+      <summary>How do I reconstitute and calculate units?</summary>
+      <div class="body"><p>See <a href="index.html#peptide-101">Peptide 101</a> for reconstitution basics and unit explanations, and use the <a href="index.html#calculator">reconstitution calculator</a> to estimate how many units to draw on an insulin syringe. These are educational references only.</p></div>
+    </details>
+  </div>
+
+  <div class="footer">
+    <p class="bold">NOT FOR HUMAN CONSUMPTION.</p>
+    <p>Not intended to diagnose, treat, cure, or prevent any disease. Products are intended solely for laboratory and research use. Must be 21+ to purchase.</p>
+    <p class="tagline">MADE FOR RESEARCH. BUILT FOR DISCOVERY.</p>
+  </div>
+
 </div>
-<script src="cart.js"></script>
 </body></html>

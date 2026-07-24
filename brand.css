@@ -1,0 +1,160 @@
+/* PEP-UP shared brand stylesheet — used by the homepage and the pages
+   built on top of it (About, FAQ, Stack Catalog). Mirrors the design of the
+   Product Library so the whole site is visually consistent. */
+:root{
+  --navy:#003D98;--green:#4C8A12;--teal:#0E6B85;
+  --ink:#0B2545;--gray:#5B6B82;--line:#E7ECF3;--bg:#EEF2F8;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  -webkit-text-size-adjust:100%;line-height:1.5}
+.page{max-width:560px;margin:0 auto;background:#fff;min-height:100vh;
+  box-shadow:0 0 24px rgba(11,37,69,0.08);padding-bottom:40px}
+a{color:var(--navy);text-decoration:none}
+
+/* Header + nav */
+.site-hdr{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.site-hdr .hdr-top{display:flex;align-items:center;justify-content:center;padding:10px 14px 6px}
+.site-hdr .hdr-top img{height:34px;width:auto;display:block}
+.site-nav{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;padding:6px 12px 10px}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav a{flex:0 0 auto;font-weight:600;font-size:12.5px;color:var(--navy);
+  background:#EEF2F8;border:1px solid var(--line);padding:7px 13px;border-radius:999px;white-space:nowrap}
+.site-nav a.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* Hero */
+.hero{text-align:center;padding:26px 20px 20px;background:linear-gradient(180deg,#ffffff 0%,#f6f9fd 100%)}
+.hero img.logo{width:260px;max-width:78%;display:block;margin:0 auto 12px}
+.ruo-badge{display:inline-block;background:var(--navy);color:#fff;font-family:'Poppins',sans-serif;
+  font-weight:700;font-size:11px;letter-spacing:.08em;padding:5px 14px;border-radius:999px}
+.hero h1{font-family:'Poppins',sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em;margin:14px 0 6px}
+.hero p.lead{margin:0 auto;max-width:440px;font-size:13px;color:var(--gray);line-height:1.6}
+.cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-block;border-radius:10px;padding:12px 18px;font-weight:700;font-size:13.5px;cursor:pointer;border:none}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:#3e7310}
+.btn-ghost{background:#EEF2F8;color:var(--navy);border:1px solid var(--line)}
+
+/* Section headers / bands */
+.band{font-family:'Poppins',sans-serif;font-weight:700;font-size:14px;color:#fff;
+  background:var(--navy);margin:18px 14px 10px;padding:11px 16px;border-radius:12px;
+  display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+
+/* Explore tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.tile{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px;
+  box-shadow:0 4px 14px rgba(11,37,69,.05)}
+.tile .tile-icon{font-size:22px}
+.tile .tile-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:14px;color:var(--ink);margin:8px 0 4px}
+.tile .tile-desc{font-size:11.5px;color:var(--gray);line-height:1.5}
+
+/* Info card */
+.info{margin:0 14px;background:#F6F9FD;border:1px solid var(--line);border-radius:14px;padding:16px}
+.info p{margin:0 0 10px;font-size:12.5px;color:var(--ink);line-height:1.6}
+.info p:last-child{margin-bottom:0}
+.info .t{font-family:'Poppins',sans-serif;font-weight:700;color:var(--navy);font-size:12.5px;margin-bottom:4px}
+
+/* Category chips grid */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.cat-link{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:11px 12px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.cat-link .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+
+/* Footer */
+.footer{text-align:center;padding:24px 24px 12px;color:var(--gray);font-size:11px;line-height:1.6}
+.footer .bold{font-weight:700;color:var(--ink)}
+.footer .tagline{margin-top:10px;font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;color:var(--navy)}
+
+@media(max-width:420px){.tiles{grid-template-columns:1fr}.cats{grid-template-columns:1fr}}
+
+/* Peptide 101 */
+.p101{margin:0 14px}
+.p101 .lead-note{font-size:12px;color:var(--gray);margin:0 0 10px;line-height:1.6}
+.p101 details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.p101 summary{list-style:none;cursor:pointer;padding:13px 14px;font-family:'Poppins',sans-serif;
+  font-weight:700;font-size:13.5px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.p101 summary::-webkit-details-marker{display:none}
+.p101 summary::after{content:'+';color:var(--green);font-size:20px;font-weight:800;line-height:1}
+.p101 details[open] summary::after{content:'\2013'}
+.p101 .body{padding:0 14px 14px;font-size:12.5px;color:var(--ink);line-height:1.6}
+.p101 .body>p{margin:0 0 8px}
+.p101 .gloss div{padding:7px 0;border-bottom:1px solid var(--line)}
+.p101 .gloss div:last-child{border-bottom:none}
+.p101 .gloss b,.p101 .body b{color:var(--navy)}
+.p101 ol,.p101 ul{margin:0;padding-left:20px}
+.p101 li{margin:5px 0}
+.p101 .calc{background:#F6F9FD;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+
+/* Peptide reconstitution calculator */
+.calc-card{margin:0 14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(11,37,69,.05)}
+.calc-intro{margin:0 0 12px;font-size:12px;color:var(--gray);line-height:1.6}
+.calc-field{margin-bottom:10px}
+.calc-field label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.calc-field input,.calc-field select{width:100%;box-sizing:border-box;border:1px solid #D6DEEA;border-radius:9px;
+  padding:10px;font-size:13.5px;font-family:inherit;color:var(--ink);background:#fff}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-dose-row{display:flex;gap:8px}
+.calc-dose-row input{flex:1;min-width:0}
+.calc-dose-row select{flex:0 0 84px}
+.calc-result{margin-top:14px;background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;text-align:center}
+.calc-result .draw{font-family:'Poppins',sans-serif;font-weight:800;font-size:24px;line-height:1.1}
+.calc-result .draw small{font-size:13px;font-weight:600;opacity:.9}
+.calc-result .rows{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#D7E3F7}
+.calc-result .rows b{display:block;font-size:14px;color:#fff;font-weight:700}
+.calc-result.warn{background:#7A1F1F}
+.calc-result .warn-msg{margin-top:8px;font-size:12px;color:#FFD9D9;line-height:1.5}
+.calc-note{margin:10px 0 0;font-size:11px;color:var(--gray);line-height:1.5}
+@media(max-width:420px){.calc-grid{grid-template-columns:1fr}}
+
+/* Stack Catalog */
+.stack-card{margin:0 14px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:16px;box-shadow:0 4px 14px rgba(11,37,69,.05)}
+.stack-card .stack-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:16px;color:var(--ink);
+  margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.stack-card .stack-how{font-size:12px;color:var(--gray);line-height:1.55;margin:0 0 12px}
+.stack-card .stack-sub{font-family:'Poppins',sans-serif;font-weight:700;font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--green);margin:0 0 12px}
+.stack-info{font-size:12px;color:var(--ink);line-height:1.55;margin:0 0 8px}
+.stack-info .lbl{display:block;font-family:'Poppins',sans-serif;font-weight:700;font-size:11px;
+  color:var(--navy);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.stack-info:first-of-type{margin-top:12px}
+.stack-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.stack-row:last-of-type{border-bottom:none}
+.stack-row .sr-name{font-weight:600;font-size:13px;color:var(--ink)}
+.stack-row .sr-name .sr-code{font-size:10.5px;font-weight:700;color:var(--gray);background:#EEF2F8;border-radius:6px;padding:2px 6px;margin-left:6px}
+.stack-row select{border:1px solid #D6DEEA;border-radius:9px;padding:8px 10px;font-size:12.5px;font-family:inherit;color:var(--ink);background:#fff}
+.stack-row .sr-fixed{font-size:12.5px;color:var(--ink);font-weight:600}
+.stack-row.sr-out{opacity:.55}
+.stack-row.sr-out .sr-note{font-size:11px;color:#7A1F1F;font-weight:600}
+.stack-total{display:flex;justify-content:space-between;align-items:center;margin:12px 0 12px;font-weight:800;font-size:15px;color:var(--ink)}
+.stack-total .st-badge{display:inline-block;background:#EAF4E1;color:#2E5711;font-size:10px;font-weight:800;
+  padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;letter-spacing:.03em}
+.stack-total .st-was{color:var(--gray);text-decoration:line-through;font-weight:600;font-size:13px;margin-right:6px}
+.stack-total .st-now{color:var(--green)}
+.stack-add{width:100%}
+.stack-added{margin-top:10px;background:#EAF4E1;border:1px solid #CBE3B4;border-radius:10px;padding:10px 12px;
+  font-size:12.5px;color:#2E5711;display:none}
+.stack-added a{font-weight:700;color:var(--green)}
+.stack-note{font-size:11px;color:var(--gray);margin:6px 0 0;line-height:1.5}
+.fab-cart{position:fixed;right:16px;bottom:16px;z-index:9000;background:var(--navy);color:#fff;text-decoration:none;
+  border-radius:999px;padding:12px 18px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,61,152,.4);
+  font-family:'Poppins','Inter',sans-serif;display:flex;align-items:center;gap:8px}
+.fab-cart .fab-count{background:var(--green);border-radius:999px;min-width:20px;padding:0 6px;text-align:center;font-size:13px}
+
+/* FAQ accordion + About blocks */
+.faq{margin:0 14px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:13px 14px;font-family:'Poppins',sans-serif;
+  font-weight:700;font-size:13.5px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--green);font-size:20px;font-weight:800;line-height:1}
+.faq details[open] summary::after{content:'\2013'}
+.faq .body{padding:0 14px 14px;font-size:12.5px;color:var(--ink);line-height:1.6}
+.faq .body p{margin:0 0 8px}
+.faq .body p:last-child{margin-bottom:0}
+.faq .body a{font-weight:600}
+.about-contact{margin:0 14px;text-align:center;font-size:12.5px;color:var(--gray);line-height:1.7}
+.about-contact a{font-weight:700}
