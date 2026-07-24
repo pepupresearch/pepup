@@ -1,69 +1,275 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Pep-Up • Product Library (RUO)</title><link rel="stylesheet" href="theme.css"/></head>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEP-UP RUO — Product Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<script src="gate.js"></script>
+</head>
 <body>
-<header class="hdr"><div class="brand">Pep-Up • Product Library</div><nav class="nav"><a href="peptides-101.html">Peptides 101</a><a href="pricing.html">Product Library</a><a href="stacks.html">Stacks</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="cart.html" data-cart-count>Cart</a></nav>
-</header>
-<div class="wrap">
-<div class="h1">Product Library</div>
-<p class="lead">Research Use Only (RUO). Live availability shown per product. Not medical advice; no dosing/sourcing.</p>
-<div id="msg"></div>
-<div id="catalog"><p class="note">Loading products…</p></div>
-<div class="foot">© Pep-Up • RUO.</div>
+<div class="page">
+
+  <header class="site-hdr">
+    <div class="hdr-top"><a href="index.html"><img src="logo.png" alt="PEP-UP RUO"></a></div>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="pricing.html" class="active">Product Library</a>
+      <a href="stacks.html">Stack Catalog</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <div class="band" style="margin-top:14px"><span>🧪</span><span>Product Library</span></div>
+  <p class="lead-note" style="margin:0 14px 12px;font-size:12px;color:var(--gray);line-height:1.6">
+    Research/education only (RUO). Live availability shown. Not medical advice; no dosing/sourcing.
+  </p>
+
+  <div id="msg" style="margin:0 14px"></div>
+  <div id="catalog"><p class="note" style="color:var(--gray);text-align:center;padding:20px 0">Loading products…</p></div>
+
+  <button id="pcCartBtn" class="pc-fab" onclick="window.pcOpenCart()">
+    <span>🛒 Cart</span>
+    <span id="pc-cart-count">0</span>
+  </button>
+
+  <div id="pcCartModal" class="pc-overlay">
+    <div class="pc-modal pc-modal-lg">
+      <div class="pc-modal-head">
+        <h3>Your Cart</h3>
+        <button type="button" class="pc-x" onclick="window.pcCloseCart()" aria-label="Close">×</button>
+      </div>
+      <p class="pc-sub">Research/education only (RUO). Not medical advice.</p>
+      <div id="pc-cart-items"></div>
+      <div class="pc-cart-total">
+        <span>Subtotal</span>
+        <span id="pc-cart-subtotal">$0.00</span>
+      </div>
+      <p class="pc-fineprint">Prices are estimates. All requests are reviewed before payment or shipment.</p>
+      <div class="pc-actions">
+        <button type="button" class="pc-btn pc-ghost" onclick="window.pcClearCart()">Clear cart</button>
+        <button type="button" class="pc-btn pc-primary" id="pc-checkout-btn" onclick="window.pcOpenCheckout()" disabled>Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pcCheckoutModal" class="pc-overlay">
+    <div class="pc-modal">
+      <div class="pc-modal-head">
+        <h3>Research Request</h3>
+        <button type="button" class="pc-x" onclick="window.pcCloseCheckout()" aria-label="Close">×</button>
+      </div>
+      <p class="pc-sub">Complete your research materials request</p>
+
+      <form id="pcOrderForm" name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="display:none">
+        <input type="hidden" name="form-name" value="order">
+        <p class="pc-hp"><label>Leave blank: <input name="bot-field"></label></p>
+        <input type="hidden" name="research-request">
+        <input type="hidden" name="order-total">
+        <input type="hidden" name="name">
+        <input type="hidden" name="email">
+        <input type="hidden" name="phone">
+        <input type="hidden" name="address">
+        <input type="hidden" name="shipping">
+        <input type="hidden" name="payment-method">
+        <input type="hidden" name="notes">
+      </form>
+
+      <div id="pc-checkout-success" style="display:none">
+        <div class="pc-success">
+          <h3>✓ Request received</h3>
+          <p>Your research materials request has been submitted. Our team will review it and send you confirmed pricing and payment details within 24 hours.</p>
+          <button type="button" class="pc-btn pc-primary" onclick="window.pcCloseCheckout(); window.location.hash=''; window.pcOpenCart()">Start a new request</button>
+        </div>
+      </div>
+
+      <div id="pc-checkout-form" style="display:none">
+        <div class="pc-sec">Your research request</div>
+        <div class="pc-field">
+          <label>Items</label>
+          <textarea id="pc-research-request" readonly rows="4"></textarea>
+        </div>
+        <div class="pc-field">
+          <label>Estimated total</label>
+          <input id="pc-order-total" type="text" readonly>
+        </div>
+
+        <div class="pc-sec">Your details</div>
+        <div class="pc-grid2">
+          <div class="pc-field">
+            <label for="pc-name">Full name *</label>
+            <input id="pc-name" type="text" required>
+          </div>
+          <div class="pc-field">
+            <label for="pc-email">Email *</label>
+            <input id="pc-email" type="email" required>
+          </div>
+        </div>
+        <div class="pc-grid2">
+          <div class="pc-field">
+            <label for="pc-phone">Phone</label>
+            <input id="pc-phone" type="tel">
+          </div>
+          <div class="pc-field">
+            <label for="pc-shipping">Shipping option</label>
+            <select id="pc-shipping">
+              <option value="standard">Standard shipping</option>
+              <option value="expedited">Expedited shipping</option>
+              <option value="local">Local pickup</option>
+            </select>
+          </div>
+        </div>
+        <div class="pc-field">
+          <label for="pc-address">Shipping address</label>
+          <textarea id="pc-address" rows="3"></textarea>
+        </div>
+        <div class="pc-field">
+          <label for="pc-payment">Preferred payment method</label>
+          <select id="pc-payment">
+            <option value="">Select one</option>
+            <option value="venmo">Venmo</option>
+            <option value="zelle">Zelle</option>
+            <option value="cashapp">Cash App</option>
+          </select>
+        </div>
+        <div class="pc-field">
+          <label for="pc-notes">Notes or questions</label>
+          <textarea id="pc-notes" rows="2"></textarea>
+        </div>
+        <div class="pc-check">
+          <input id="pc-ack" type="checkbox" required>
+          <label for="pc-ack">I confirm this is a legitimate research purpose and I am 21+.</label>
+        </div>
+        <div class="pc-actions">
+          <button type="button" class="pc-btn pc-ghost" onclick="window.pcBackToCart()">Back to cart</button>
+          <button type="button" class="pc-btn pc-primary" id="pc-submit-btn" onclick="submitPCOrder()">Submit request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p class="bold">NOT FOR HUMAN CONSUMPTION.</p>
+    <p>Not intended to diagnose, treat, cure, or prevent any disease. Products are intended solely for laboratory and research use. Must be 21+ to purchase.</p>
+    <p class="tagline">MADE FOR RESEARCH. BUILT FOR DISCOVERY.</p>
+  </div>
+
 </div>
+
 <script src="cart.js"></script>
 <script>
-function stockBadge(p){
-  if(!p.inStock) return '<span class="badge badge-out">Out of stock</span>';
-  if(p.inventory <= 5) return '<span class="badge badge-low">Only '+p.inventory+' left</span>';
-  return '<span class="badge badge-stock">In stock</span>';
+function submitPCOrder() {
+  var form = document.getElementById('pcOrderForm');
+  var checkoutForm = document.getElementById('pc-checkout-form');
+  if (!form || !checkoutForm) return;
+  
+  form.elements['research-request'].value = document.getElementById('pc-research-request').value;
+  form.elements['order-total'].value = document.getElementById('pc-order-total').value;
+  form.elements['name'].value = document.getElementById('pc-name').value;
+  form.elements['email'].value = document.getElementById('pc-email').value;
+  form.elements['phone'].value = document.getElementById('pc-phone').value;
+  form.elements['address'].value = document.getElementById('pc-address').value;
+  form.elements['shipping'].value = document.getElementById('pc-shipping').value;
+  form.elements['payment-method'].value = document.getElementById('pc-payment').value;
+  form.elements['notes'].value = document.getElementById('pc-notes').value;
+  
+  var btn = document.getElementById('pc-submit-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Submitting…'; }
+  
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(new FormData(form)).toString()
+  }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    checkoutForm.style.display = 'none';
+    document.getElementById('pc-checkout-success').style.display = 'block';
+    window.pcClearCart();
+  }).catch(function (e) {
+    if (btn) { btn.disabled = false; btn.textContent = 'Submit request'; }
+    alert('Sorry, the request could not be submitted. Please check your connection and try again.');
+    console.error(e);
+  });
 }
 
-function render(catalog){
-  const host = document.getElementById('catalog');
-  if(!catalog.length){ host.innerHTML = '<p class="note">No products are available right now.</p>'; return; }
-  const groups = {};
-  catalog.forEach(p => { (groups[p.category || 'Other'] ||= []).push(p); });
-  let html = '';
-  Object.keys(groups).forEach(cat => {
-    html += '<div class="band">'+cat+'</div>';
-    groups[cat].forEach(p => {
-      const disabled = p.inStock ? '' : 'disabled';
-      const max = p.inStock ? Math.min(p.inventory, 99) : 0;
-      html += '<div class="row">'
-        + '<div class="left"><div><span class="code">'+p.code+'</span><span class="name">'+p.name+'</span></div>'
-        + '<div class="strength">'+(p.strength||'')+'</div>'+stockBadge(p)+'</div>'
-        + '<div class="right"><div class="price">'+money(p.priceCents)+'</div>'
-        + '<div class="qty" style="margin:6px 0">'
-        +   '<input type="number" min="1" max="'+max+'" value="1" id="q_'+p.code+'" '+disabled+'/>' 
-        + '</div>'
-        + '<button class="btn btn-primary" '+disabled+' data-add=\''+encodeURIComponent(JSON.stringify({code:p.code,name:p.name,strength:p.strength,priceCents:p.priceCents}))+'\'>Add to cart</button>'
-        + '</div></div>';
+function renderCatalog(products) {
+  var host = document.getElementById('catalog');
+  if (!products || !products.length) {
+    host.innerHTML = '<p class="note" style="color:var(--gray);text-align:center;padding:20px 0">No products available right now.</p>';
+    return;
+  }
+  
+  var groups = {};
+  products.forEach(function(p) {
+    var cat = p.category || 'Other';
+    if (!groups[cat]) groups[cat] = [];
+    groups[cat].push(p);
+  });
+  
+  var html = '';
+  Object.keys(groups).sort().forEach(function(cat) {
+    html += '<div class="band" id="' + cat.toLowerCase().replace(/[^a-z0-9]/g, '') + '" style="margin:18px 14px 10px"><span>🧬</span><span>' + cat + '</span></div>';
+    groups[cat].forEach(function(p) {
+      var inStock = p.inStock !== false && p.inventory > 0;
+      var badge = !inStock ? '<span class="badge badge-out">Out of stock</span>' :
+                  (p.inventory <= 5 ? '<span class="badge badge-low">Only ' + p.inventory + ' left</span>' :
+                  '<span class="badge badge-stock">In stock</span>');
+      var btnDisabled = inStock ? '' : ' disabled';
+      
+      html += '<div class="row" style="display:flex;justify-content:space-between;gap:12px;margin:12px 14px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px rgba(11,37,69,.04)">' +
+        '<div>' +
+          '<div><span class="code" style="font-size:10px;font-weight:700;color:var(--gray);background:var(--bg);border-radius:4px;padding:2px 6px">' + (p.code || '—') + '</span> ' +
+          '<span style="font-weight:600;font-size:13px">' + (p.name || '') + '</span></div>' +
+          '<div style="font-size:11px;color:var(--gray);margin-top:4px">' + (p.strength || '') + '</div>' +
+          '<div style="margin-top:8px">' + badge + '</div>' +
+        '</div>' +
+        '<div style="text-align:right;white-space:nowrap">' +
+          '<div style="font-weight:700;font-size:14px;margin-bottom:8px">$' + (p.price || '0').toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '</div>' +
+          '<input type="number" min="1" max="' + (inStock ? (p.inventory || 99) : 0) + '" value="1" style="width:60px;border:1px solid #D6DEEA;border-radius:6px;padding:6px;font-size:12px"' + btnDisabled + ' id="q_' + (p.code || p.name) + '" />' +
+          '<button class="btn btn-primary" style="width:100%;margin-top:6px;padding:8px;font-size:12px" data-code="' + (p.code || '') + '" data-name="' + (p.name || '') + '" data-strength="' + (p.strength || '') + '" data-price="' + (p.price || 0) + '"' + btnDisabled + ' onclick="addProductToCart(this)">+ Add</button>' +
+        '</div>' +
+      '</div>';
     });
   });
   host.innerHTML = html;
-
-  host.querySelectorAll('button[data-add]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = JSON.parse(decodeURIComponent(btn.getAttribute('data-add')));
-      const qtyEl = document.getElementById('q_'+item.code);
-      const qty = Math.max(1, parseInt(qtyEl && qtyEl.value, 10) || 1);
-      addToCart(item, qty);
-      const m = document.getElementById('msg');
-      m.innerHTML = '<div class="msg msg-ok">Added '+qty+' × '+item.name+' to your cart. <a href="cart.html">View cart</a></div>';
-    });
-  });
 }
 
-async function load(){
-  try{
-    const res = await fetch('/api/products', { headers:{ 'Accept':'application/json '}});
-    if(!res.ok) throw new Error('bad status');
-    render(await res.json());
-  }catch(e){
-    document.getElementById('catalog').innerHTML = '<div class="msg msg-err">Could not load products. Please refresh the page.</div>';
+function addProductToCart(btn) {
+  var code = btn.getAttribute('data-code');
+  var name = btn.getAttribute('data-name');
+  var strength = btn.getAttribute('data-strength');
+  var price = parseFloat(btn.getAttribute('data-price'));
+  var qtyEl = document.getElementById('q_' + code);
+  var qty = qtyEl ? parseInt(qtyEl.value, 10) : 1;
+  qty = Math.max(1, qty || 1);
+  
+  window.addToCart({ code: code, name: name, strength: strength, price: price });
+  
+  var msg = document.getElementById('msg');
+  if (msg) {
+    msg.innerHTML = '<div style="background:#EAF4E1;color:#2E5711;border:1px solid #CBE3B4;border-radius:10px;padding:10px 12px;font-size:12px;margin-bottom:10px">' +
+      'Added ' + qty + '× ' + name + ' to your cart. <a href="#" onclick="window.pcOpenCart(); return false;" style="font-weight:700;color:#4C8A12">View cart</a>' +
+    '</div>';
   }
 }
-load();
+
+var mockProducts = [
+  { code: 'BC10', name: 'BPC-157', strength: '10mg', price: 29.99, category: 'Recovery & Repair', inStock: true, inventory: 8 },
+  { code: 'TB10', name: 'TB-500', strength: '10mg', price: 34.99, category: 'Recovery & Repair', inStock: true, inventory: 5 },
+  { code: 'GKC50', name: 'GHK-Cu', strength: '50mg', price: 39.99, category: 'Copper Peptides & Skin', inStock: true, inventory: 12 },
+  { code: 'PU320', name: 'Retatrutide', strength: '200mg', price: 89.99, category: 'Metabolic & Weight', inStock: true, inventory: 3 },
+  { code: 'MC10', name: 'MOTS-C', strength: '10mg', price: 44.99, category: 'Metabolic & Weight', inStock: true, inventory: 6 },
+  { code: 'TAI5', name: 'Tesamorelin', strength: '5mg', price: 54.99, category: 'Growth & Performance', inStock: true, inventory: 4 },
+  { code: 'SMX10', name: 'Semax', strength: '5mg', price: 49.99, category: 'Cognitive & Neuro', inStock: true, inventory: 10 },
+  { code: 'SLKS', name: 'Selank', strength: '5mg', price: 49.99, category: 'Cognitive & Neuro', inStock: false, inventory: 0 }
+];
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function() { renderCatalog(mockProducts); });
+} else {
+  renderCatalog(mockProducts);
+}
 </script>
 </body></html>

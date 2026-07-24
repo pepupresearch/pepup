@@ -1,65 +1,176 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Pep-Up • Stacks (RUO)</title><link rel="stylesheet" href="theme.css"/></head>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEP-UP RUO — Stack Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<script src="gate.js"></script>
+</head>
 <body>
-<header class="hdr"><div class="brand">Pep-Up • Stacks</div><nav class="nav"><a href="peptides-101.html">Peptides 101</a><a href="pricing.html">Product Library</a><a href="stacks.html">Stacks</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="cart.html" data-cart-count>Cart</a></nav>
-</header>
-<div class="wrap"><div class="h1">Stacks (peptide-only, RUO)</div><div class="note">"Add Entire Stack" adds peptide SKUs only (no wellness blends). If an item isn't in the catalog or is out of stock, it's skipped.</div>
-<div id="msg"></div>
+<div class="page">
 
-<div class="card"><div class="title">Metabolic Reset Pro</div><div class="sec">Ingredients</div><ul><li>Retatrutide 200 mg (PU320)</li><li>MOTS-C 10 mg (MC10)</li><li>AOD-9604 5 mg (AOS5, optional)</li></ul><div class="sec">How it works</div><ul><li>Tri-agonist incretin/glucagon + AMPK mito support + adipose signaling (research context).</li></ul><span class="btn btn-primary" data-stack="metabolicReset">Add Entire Stack</span></div>
+  <header class="site-hdr">
+    <div class="hdr-top"><a href="index.html"><img src="logo.png" alt="PEP-UP RUO"></a></div>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Product Library</a>
+      <a href="stacks.html" class="active">Stack Catalog</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
 
-<div class="card"><div class="title">Recovery Rebuild Pro</div><div class="sec">Ingredients</div><ul><li>BPC-157 10 mg (BC10)</li><li>TB-500 10 mg (TB10)</li><li>GHK-Cu 50 mg (GKC50, optional)</li></ul><div class="sec">How it works</div><ul><li>Preclinical repair/angiogenesis + tissue remodeling.</li></ul><span class="btn btn-primary" data-stack="recoveryRebuild">Add Entire Stack</span></div>
+  <div class="band" style="margin-top:14px"><span>🧱</span><span>Stack Catalog</span></div>
+  <p class="lead-note" style="margin:0 14px 12px;font-size:12px;color:var(--gray);line-height:1.6">
+    Curated peptide combinations at a 10% bundle discount. Research/education only (RUO).
+  </p>
 
-<div class="card"><div class="title">GH Recomp Pulse</div><div class="sec">Ingredients</div><ul><li>Tesamorelin 5 mg (TAI5)</li><li>CJC-1295 (no DAC) + Ipamorelin 5/5 mg (IPAC/CJC-noDAC)</li></ul><div class="sec">How it works</div><ul><li>GH pulse + steady signal/pulse combination (research context).</li></ul><span class="btn btn-primary" data-stack="ghRecomp">Add Entire Stack</span></div>
+  <div id="msg" style="margin:0 14px"></div>
 
-<div class="card"><div class="title">Deep Focus Trio</div><div class="sec">Ingredients</div><ul><li>Semax 5 mg (SMX10)</li><li>Selank 5 mg (SLKS)</li><li>Epitalon 10 mg (EPT10)</li></ul><div class="sec">How it works</div><ul><li>Nootropic/anxiolytic + circadian support.</li></ul><span class="btn btn-primary" data-stack="deepFocus">Add Entire Stack</span></div>
+  <div class="stack-card">
+    <div class="stack-title">🛡️ Recovery Rebuild Pro</div>
+    <div class="stack-how">Preclinical repair and tissue remodeling research stack.</div>
+    <div class="stack-info">
+      <span class="lbl">Ingredients</span>
+      <div class="stack-row">
+        <span class="sr-name">BPC-157<span class="sr-code">BC10</span></span>
+        <select onchange="updateStackPrice('recovery')"><option value="10">10mg — $29.99</option></select>
+      </div>
+      <div class="stack-row">
+        <span class="sr-name">TB-500<span class="sr-code">TB10</span></span>
+        <select onchange="updateStackPrice('recovery')"><option value="10">10mg — $34.99</option></select>
+      </div>
+      <div class="stack-row">
+        <span class="sr-name">GHK-Cu (optional)<span class="sr-code">GKC50</span></span>
+        <select onchange="updateStackPrice('recovery')"><option value="0">Skip</option><option value="50">50mg — $39.99</option></select>
+      </div>
+    </div>
+    <div class="stack-total">
+      <div>Stack total: <span class="st-was" id="rec-was">$64.98</span> <span class="st-now" id="rec-now">$58.48</span><span class="st-badge">−10%</span></div>
+    </div>
+    <button class="btn btn-primary stack-add" onclick="addStackToCart('recovery')">Add Entire Stack</button>
+    <div class="stack-added" id="rec-added">✓ Added to cart. <a href="#" onclick="window.pcOpenCart(); return false;">View cart</a></div>
+    <p class="stack-note">Prices are estimates. All requests are reviewed before payment or shipment.</p>
+  </div>
 
-<div class="foot">© Pep-Up • RUO.</div>
+  <div class="stack-card">
+    <div class="stack-title">⚛️ Metabolic Reset Pro</div>
+    <div class="stack-how">Tri-agonist metabolic and mitochondrial support stack.</div>
+    <div class="stack-info">
+      <span class="lbl">Ingredients</span>
+      <div class="stack-row">
+        <span class="sr-name">Retatrutide<span class="sr-code">PU320</span></span>
+        <select onchange="updateStackPrice('metabolic')"><option value="200">200mg — $89.99</option></select>
+      </div>
+      <div class="stack-row">
+        <span class="sr-name">MOTS-C<span class="sr-code">MC10</span></span>
+        <select onchange="updateStackPrice('metabolic')"><option value="10">10mg — $44.99</option></select>
+      </div>
+      <div class="stack-row">
+        <span class="sr-name">AOD-9604 (optional)<span class="sr-code">AOS5</span></span>
+        <select onchange="updateStackPrice('metabolic')"><option value="0">Skip</option><option value="5">5mg — $24.99</option></select>
+      </div>
+    </div>
+    <div class="stack-total">
+      <div>Stack total: <span class="st-was" id="met-was">$134.98</span> <span class="st-now" id="met-now">$121.48</span><span class="st-badge">−10%</span></div>
+    </div>
+    <button class="btn btn-primary stack-add" onclick="addStackToCart('metabolic')">Add Entire Stack</button>
+    <div class="stack-added" id="met-added">✓ Added to cart. <a href="#" onclick="window.pcOpenCart(); return false;">View cart</a></div>
+    <p class="stack-note">Prices are estimates. All requests are reviewed before payment or shipment.</p>
+  </div>
+
+  <div class="stack-card">
+    <div class="stack-title">🧠 Deep Focus Trio</div>
+    <div class="stack-how">Nootropic and cognitive support stack.</div>
+    <div class="stack-info">
+      <span class="lbl">Ingredients</span>
+      <div class="stack-row">
+        <span class="sr-name">Semax<span class="sr-code">SMX10</span></span>
+        <select onchange="updateStackPrice('focus')"><option value="5">5mg — $49.99</option></select>
+      </div>
+      <div class="stack-row">
+        <span class="sr-name">Selank<span class="sr-code">SLKS</span></span>
+        <select onchange="updateStackPrice('focus')"><option value="5">5mg — $49.99</option></select>
+      </div>
+    </div>
+    <div class="stack-total">
+      <div>Stack total: <span class="st-was" id="foc-was">$99.98</span> <span class="st-now" id="foc-now">$89.98</span><span class="st-badge">−10%</span></div>
+    </div>
+    <button class="btn btn-primary stack-add" onclick="addStackToCart('focus')">Add Entire Stack</button>
+    <div class="stack-added" id="foc-added">✓ Added to cart. <a href="#" onclick="window.pcOpenCart(); return false;">View cart</a></div>
+    <p class="stack-note">Prices are estimates. All requests are reviewed before payment or shipment.</p>
+  </div>
+
+  <button id="pcCartBtn" class="pc-fab" onclick="window.pcOpenCart()">
+    <span>🛒 Cart</span>
+    <span id="pc-cart-count">0</span>
+  </button>
+
+  <div id="pcCartModal" class="pc-overlay">
+    <div class="pc-modal pc-modal-lg">
+      <div class="pc-modal-head">
+        <h3>Your Cart</h3>
+        <button type="button" class="pc-x" onclick="window.pcCloseCart()" aria-label="Close">×</button>
+      </div>
+      <p class="pc-sub">Research/education only (RUO). Not medical advice.</p>
+      <div id="pc-cart-items"></div>
+      <div class="pc-cart-total">
+        <span>Subtotal</span>
+        <span id="pc-cart-subtotal">$0.00</span>
+      </div>
+      <p class="pc-fineprint">Prices are estimates. All requests are reviewed before payment or shipment.</p>
+      <div class="pc-actions">
+        <button type="button" class="pc-btn pc-ghost" onclick="window.pcClearCart()">Clear cart</button>
+        <button type="button" class="pc-btn pc-primary" id="pc-checkout-btn" onclick="window.location.href='pricing.html#cart'">View more products</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p class="bold">NOT FOR HUMAN CONSUMPTION.</p>
+    <p>Not intended to diagnose, treat, cure, or prevent any disease. Products are intended solely for laboratory and research use. Must be 21+ to purchase.</p>
+    <p class="tagline">MADE FOR RESEARCH. BUILT FOR DISCOVERY.</p>
+  </div>
+
 </div>
 
 <script src="cart.js"></script>
 <script>
-// Product codes per stack. Prices/availability come from the live catalog.
-const STACKS = {
-  metabolicReset: ['PU320','MC10','AOS5'],
-  recoveryRebuild: ['BC10','TB10','GKC50'],
-  ghRecomp: ['TAI5','IPAC/CJC-noDAC'],
-  deepFocus: ['SMX10','SLKS','EPT10'],
+var stacks = {
+  recovery: { items: [{ code: 'BC10', name: 'BPC-157', strength: '10mg', price: 29.99 }, { code: 'TB10', name: 'TB-500', strength: '10mg', price: 34.99 }], optional: { code: 'GKC50', name: 'GHK-Cu', strength: '50mg', price: 39.99 } },
+  metabolic: { items: [{ code: 'PU320', name: 'Retatrutide', strength: '200mg', price: 89.99 }, { code: 'MC10', name: 'MOTS-C', strength: '10mg', price: 44.99 }], optional: { code: 'AOS5', name: 'AOD-9604', strength: '5mg', price: 24.99 } },
+  focus: { items: [{ code: 'SMX10', name: 'Semax', strength: '5mg', price: 49.99 }, { code: 'SLKS', name: 'Selank', strength: '5mg', price: 49.99 }], optional: null }
 };
 
-let CATALOG = {};
-async function loadCatalog(){
-  try{
-    const res = await fetch('/api/products');
-    const list = await res.json();
-    list.forEach(p => { CATALOG[p.code] = p; });
-  }catch(e){ /* buttons will report no items */ }
+function updateStackPrice(stackKey) {
+  var stack = stacks[stackKey];
+  var total = stack.items.reduce(function(s, i) { return s + i.price; }, 0);
+  var totalWithDiscount = Math.round(total * 90) / 100;
+  var wasEl = document.getElementById(stackKey.substring(0, 3) + '-was');
+  var nowEl = document.getElementById(stackKey.substring(0, 3) + '-now');
+  if (wasEl) wasEl.textContent = '$' + total.toFixed(2);
+  if (nowEl) nowEl.textContent = '$' + totalWithDiscount.toFixed(2);
 }
 
-function addStack(key){
-  const codes = STACKS[key] || [];
-  let added = 0, skipped = [];
-  codes.forEach(code => {
-    const p = CATALOG[code];
-    if(p && p.inStock){ addToCart({code:p.code,name:p.name,strength:p.strength,priceCents:p.priceCents}, 1); added++; }
-    else { skipped.push(code); }
+function addStackToCart(stackKey) {
+  var stack = stacks[stackKey];
+  if (!stack) return;
+  stack.items.forEach(function(item) {
+    window.addToCart(item);
   });
-  const m = document.getElementById('msg');
-  if(added){
-    let txt = 'Added '+added+' peptide item(s) to your cart.';
-    if(skipped.length) txt += ' Skipped (unavailable): '+skipped.join(', ')+'.'
-    m.innerHTML = '<div class="msg msg-ok">'+txt+' <a href="cart.html">View cart</a></div>';
-  }else{
-    m.innerHTML = '<div class="msg msg-err">No items added — these products are currently unavailable.</div>';
-  }
+  var addedEl = document.getElementById(stackKey.substring(0, 3) + '-added');
+  if (addedEl) addedEl.style.display = 'block';
+  setTimeout(function() {
+    if (addedEl) addedEl.style.display = 'none';
+  }, 4000);
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-  await loadCatalog();
-  document.querySelectorAll('[data-stack]').forEach(el => {
-    el.addEventListener('click', () => addStack(el.getAttribute('data-stack')));
-  });
-});
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function() { Object.keys(stacks).forEach(updateStackPrice); });
+} else {
+  Object.keys(stacks).forEach(updateStackPrice);
+}
 </script>
 </body></html>
